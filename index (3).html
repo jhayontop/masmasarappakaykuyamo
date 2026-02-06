@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mas Masarap Pa Sa Kuya Mo – Graham Balls</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {margin:0; font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(to bottom, #ffe4ec, #fff); color:#333;}
+  header {background: linear-gradient(135deg, navajowhite, navajowhite); color:white; padding:30px 20px; text-align:center;}
+  header h1 {margin:0; font-size:28px;}
+  .container {padding:20px; max-width:1100px; margin:auto;}
+  .flavors {display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:25px;}
+  .card {background:white; border-radius:18px; box-shadow:0 8px 20px rgba(0,0,0,0.12); padding:15px; text-align:center; transition: transform 0.2s;}
+  .card:hover {transform:translateY(-5px);}
+  .card img {width:100%; height:190px; object-fit:cover; border-radius:14px;}
+  .card h3 {margin:12px 0 5px;}
+  .price {font-weight:bold; color:navajowhite; margin-bottom:10px;}
+  .quantity {margin:10px 0; display:flex; justify-content:center; align-items:center; gap:10px;}
+  .quantity button {padding:5px 12px; border:none; background:navajowhite; color:white; border-radius:8px; cursor:pointer;}
+  .card button.order-btn {margin-top:10px; padding:12px; width:100%; border:none; background:navajowhite; color:white; border-radius:10px; cursor:pointer; font-size:15px;}
+  .card button.order-btn:hover, .quantity button:hover {background:navajowhite;}
+  .info {margin-top:40px; background:#fff; padding:20px; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,0.1);}
+  footer {text-align:center; padding:15px; background:#ffe4ec; margin-top:40px; font-size:14px;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍡 Mas Masarap Pa Sa Kuya Mo</h1>
+  <p>GAWANG BAHAY</p>
+</header>
+
+<div class="container">
+  <h2 style="text-align:center;">Choose Your Flavor</h2>
+
+  <div class="flavors">
+
+    <div class="card" data-flavor="Chocolate">
+      <img src="https://share.google/images/0stgLBfIWxlR1CQV3">
+      <h3>Chocolate</h3>
+      <div class="price">₱10 / pcs</div>
+      <div class="quantity">
+        <button onclick="changeQuantity(this,-1)">-</button>
+        <span class="qty">1</span>
+        <button onclick="changeQuantity(this,1)">+</button>
+      </div>
+      <button class="order-btn" onclick="order(this)">Order Now</button>
+    </div>
+
+    <div class="card" data-flavor="Classic">
+      <img src="https://images.unsplash.com/photo-1612198790700-0ffb6b2b4b77">
+      <h3>Classic</h3>
+      <div class="price">₱10 / pcs</div>
+      <div class="quantity">
+        <button onclick="changeQuantity(this,-1)">-</button>
+        <span class="qty">1</span>
+        <button onclick="changeQuantity(this,1)">+</button>
+      </div>
+      <button class="order-btn" onclick="order(this)">Order Now</button>
+    </div>
+
+    <div class="card" data-flavor="Milk">
+      <img src="https://i.postimg.cc/J429gHJh/Chat-GPT-Image-Feb-6-2026-10-09-07-PM.png">
+      <h3>Milk🥛</h3>
+      <div class="price">₱10 / pcs</div>
+      <div class="quantity">
+        <button onclick="changeQuantity(this,-1)">-</button>
+        <span class="qty">1</span>
+        <button onclick="changeQuantity(this,1)">+</button>
+      </div>
+      <button class="order-btn" onclick="order(this)">Order Now</button>
+    </div>
+
+  </div>
+
+  <div class="info">
+    <h3>📍 Address</h3>
+    <p>Subic Zambales, Barangay Calapacuan</p>
+
+    <h3>💸 GCash Payment</h3>
+    <p>
+      Name: Lee Jhay Soriano<br>
+      GCash Number: 09925148088
+    </p>
+  </div>
+</div>
+
+<footer>
+  📩 Order via Facebook Messenger  
+  <br>© 2026 Mas Masarap Pa Sa Kuya Mo
+</footer>
+
+<audio id="copySound" src="https://www.myinstants.com/media/sounds/click.mp3"></audio>
+
+<script>
+  
+  function changeQuantity(btn, delta){
+    const span = btn.parentElement.querySelector('.qty');
+    let qty = parseInt(span.textContent);
+    qty += delta;
+    if(qty < 1) qty = 1;
+    span.textContent = qty;
+
+    const card = btn.closest('.card');
+    const priceElem = card.querySelector('.price');
+    const totalPrice = qty * 10; // 10 pesos per pcs
+    priceElem.textContent = `₱${totalPrice} / pcs`;
+  }
+
+  function order(btn){
+    const card = btn.closest('.card');
+    const flavor = card.dataset.flavor;
+    const qty = parseInt(card.querySelector('.qty').textContent);
+    const totalPrice = qty * 10;
+
+    const message =
+`Hello ma'am/sir, good day! 🍡
+Welcome to Mas Masarap Pa Sa Kuya Mo
+
+I want to order:
+Flavor: ${flavor}
+Quantity: ${qty} pcs
+Price per pcs: ₱10
+Total Price: ₱${totalPrice}`;
+
+    
+    navigator.clipboard.writeText(message).then(()=>{
+      
+      document.getElementById('copySound').play().catch(()=>{});
+      // vibration
+      if(navigator.vibrate) navigator.vibrate(200);
+
+      alert("✅ Order details copied! Paste na lang sa Messenger.");
+
+      
+      const page = "masmasarappasakuyamo"; // 🔴 palitan
+      const url = "https://www.facebook.com/share/189BqqMcwR/" + page;
+      window.open(url,"_blank");
+    }).catch(()=>{
+      alert("❌ Failed to copy. Try again'.")
+    });
+  }
+</script>
+
+</body>
+</html>
